@@ -1,0 +1,167 @@
+﻿% !TEX TS-program = lualatex
+% !TEX encoding = UTF-8
+\documentclass[a4paper,11pt,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{unicode-math}
+\setmathfont{Latin Modern Math}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={无限图的平均边密度不必收敛}}
+\setlength{\parskip}{0.28em}
+\setlength{\parindent}{2em}
+\linespread{0.98}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries 无限图的平均边密度不必收敛}\\[0.5em]
+  {\large Peter Cameron 的 BCC12.5 及其诱导子图版本}
+\end{center}
+
+\noindent\textbf{摘要}\quad
+我们构造一张可数无限图，其 $n$ 顶点有标号诱导子图的平均边密度沿两条子序列分别趋于 $1/4$ 和 $3/4$。反例用允许的圈长来调整两类图的数量。若对子图允许删边，则 Janson 与 Uzzell 的单调图类定理给出收敛，极限由图所包含的完全多部图决定。
+
+\section{问题与结论}
+在 1989 年第十二届英国组合数学会议上，Cameron 问，对任一无限图 $G$，把能在 $G$ 中出现的、顶点集为 $[n]=\{1,\ldots,n\}$ 的有标号子图各数一次，其平均边密度是否收敛。原题使用“subgraphs”。Cameron 在 2011 年明确提出了诱导子图版本，并把问题推广到固定图在前若干个标号上出现的概率。取该固定图为一条边，就得到诱导子图的平均边密度问题。 \cite{bcc,cameron}
+
+设 $\mathcal A_n(G)$ 是 $G$ 的有标号诱导子图在 $[n]$ 上组成的集合，记
+\[
+ d_n^{\rm ind}(G)=\frac{1}{|\mathcal A_n(G)|}
+                  \sum_{H\in\mathcal A_n(G)}\frac{|E(H)|}{\binom n2}
+ \qquad(n\ge2).
+\]
+由标号的对称性，该均值就是均匀抽取 $H$ 后，$\{1,2\}$ 是边的概率。
+
+\begin{theorem}\label{main}
+存在一张可数无限简单图 $G$，使得
+\[
+ \liminf_{n\to\infty}d_n^{\rm ind}(G)=\frac14,\qquad
+ \limsup_{n\to\infty}d_n^{\rm ind}(G)=\frac34.
+\]
+\end{theorem}
+
+\section{用有限个圈长改变计数}
+对 $S\subseteq\{3,4,\ldots\}$，令 $\cB_S$ 为连通分量皆为路径或圈的有限图类，其中每个圈的长度必须属于 $S$。路径可只有一个顶点。记 $a_S(m)$ 为 $\cB_S$ 在 $[m]$ 上的图数。在 $j\ge2$ 个给定标号上有 $j!/2$ 条无向路径，在 $j\ge3$ 个标号上有 $(j-1)!/2$ 个无向圈。按连通分量使用有标号指数公式，得到
+\begin{equation}\label{egf}
+ \sum_{m\ge0}\frac{a_S(m)}{m!}z^m
+ =\exp\left(\frac{z}{2(1-z)}\right)
+  \exp\left(\frac z2+\sum_{\ell\in S}\frac{z^\ell}{2\ell}\right).
+\end{equation}
+含 $k$ 个分量时，指数展开中的 $1/k!$ 抵消分量排列，乘以 $m!$ 则给出标号的分配数。
+
+\begin{lemma}\label{ratio}
+若 $S$ 有限，则 $a_S(m)/a_\varnothing(m)$ 趋于
+$\exp(\sum_{\ell\in S}1/(2\ell))$。
+\end{lemma}
+\begin{proof}
+令 $b_m=[z^m]\exp(z/(2(1-z)))$。有 $b_0=1$，对 $m\ge1$ 有
+\[
+ b_m=\sum_{k=1}^m w_{m,k},
+ \qquad w_{m,k}=\frac{1}{2^kk!}\binom{m-1}{k-1}.
+\]
+令 $\Pr(K=k)=w_{m,k}/b_m$。对 $m\ge2$，逐项比较二项式系数得
+$b_{m-1}/b_m=(m-\mathbb{E}K)/(m-1)$。
+又有 $2k(k+1)w_{m,k+1}=(m-k)w_{m,k}$，对 $k$ 求和可得
+$2\mathbb E[K(K-1)]=m-\mathbb E K$。由
+$(\mathbb E K)^2\le\mathbb E[K^2]$ 得 $2(\mathbb E K)^2-\mathbb E K\le m$，
+所以 $\mathbb E K=O(\sqrt m)$。
+于是对每个固定的 $j$，$b_{m-j}/b_m\to1$。
+
+由显式和式可知，$b_m$ 在 $m\ge1$ 时非降，且不小于 $(m-1)/8$。定义 $b_i=0$（$i<0$），则对充分大的 $m$ 和所有 $j\ge0$，均有 $0\le b_{m-j}/b_m\le1$。当 $S$ 有限，式~\eqref{egf} 中第二个指数的系数非负，其和为 $\exp(1/2+\sum_{\ell\in S}1/(2\ell))$。将卷积除以 $b_m$ 后用控制收敛，再与 $S=\varnothing$ 时相除，即得结论。
+\end{proof}
+
+\section{稀疏图类的计数与边密度}
+令 $\cP_S$ 为可作如下划分的有限图类。把顶点分成有次序的两部 $(A,B)$，使 $H[A]\in\cB_S$，$B$ 为独立集，两部之间的边任意。允许空部。设 $T_S(n)$ 是在 $[n]$ 上同时指定图和划分的对象数，则
+\begin{equation}\label{partcount}
+ T_S(n)=\sum_{m=0}^n\binom nm\, a_S(m)\,2^{m(n-m)}.
+\end{equation}
+固定最平衡的划分并令两部内部无边，得到 $T_S(n)\ge 2^{\lfloor n^2/4\rfloor}$。由于最大度数至多二的图在 $[m]$ 上至多有 $(m+1)^{2m}$ 张，对任意 $S$ 都有 $T_S(n)\le 2^{n^2/4+O(n\log(n+1))}$，隐含常数与 $S$ 无关。
+在式~\eqref{partcount} 中，$|m-n/2|\ge\varepsilon n$ 的项总和至多为
+$2^{n^2/4-\varepsilon^2n^2+O(n\log(n+1))}$。因此 $m/n$ 依概率趋于 $1/2$，且估计对 $S$ 一致。指定划分和内部边后，跨部边的数目服从 $\operatorname{Bin}(m(n-m),1/2)$，而 $A$ 内至多有 $m$ 条边。用二项分布的方差上界 $n^2/16$ 即知，带划分对象的边密度依概率趋于 $1/4$。
+
+为核验忘掉划分后的计数，固定一个原划分，设 $m,n-m\ge n/3$，并令跨部边均匀独立。任何备选划分的两部内部最大度都至多二。视其是否交换两部，选取移动顶点数 $d\le n/2$ 的方向。记从 $A$ 移到新第二部的顶点集为 $X$，从 $B$ 移到新第一部的为 $Y$。要求划进同一部的跨部边包括 $X$ 到 $B\setminus Y$、以及 $Y$ 到 $A\setminus X$ 的边。设
+\[
+ \rho_n=\left(1+n+\binom n2\right)2^{-n/6}.
+\]
+如果两部各自至多移动一半，两个未移动集合都至少有 $n/6$ 个顶点。每个移动顶点到对面未移动集合至多有两条边的概率不超过 $\rho_n$。这些事件用到的边互不相同，所以给定 $X,Y$ 的概率至多为 $\rho_n^d$。对 $d\ge1$ 取并集，概率不超过 $(1+\rho_n)^n-1=o(1)$。
+如果一部移动超过一半，则另一部至多移动一半。此时两个大小均至少 $n/6$ 的集合之间的跨部边被划进同一部。对其中一边的各顶点施加同样的度数限制，概率至多为 $\rho_n^{n/6}$。对不超过 $2^n$ 种移动集合取并集仍为 $o(1)$。
+
+因此除了概率 $o(1)$ 的对象外，无序划分唯一。交换两部仍合法还要求 $A$ 无边。在平衡划分中这个事件的概率至多 $1/a_S(m)\le 2/m!$，因为用全部 $m$ 个标号组成的一条路径总是允许的。结合不平衡划分的估计，几乎每个带划分的对象都只有一个合法的有序划分。因此
+\begin{equation}\label{unmarked}
+ |\cP_S(n)|=(1+o(1))T_S(n),
+\end{equation}
+且 $\cP_S(n)$ 中除比例 $o(1)$ 的图外，边密度都在 $1/4$ 的任意固定邻域内。这里两项结论都对所有 $S$ 一致。
+
+对有限 $S$，式~\eqref{partcount} 和引理~\ref{ratio} 还给出
+\begin{equation}\label{phase}
+ \frac{T_S(n)}{T_\varnothing(n)}
+  \longrightarrow \exp\left(\sum_{\ell\in S}\frac1{2\ell}\right).
+\end{equation}
+事实上，$m\in[n/3,2n/3]$ 时，系数比在整个区间一致趋于该常数。对分子和分母，不在该区间的项都可用前面的指数估计去掉。
+
+\section{把交替占优的图类放进同一张图}
+递归构造允许圈长集合 $S,T$ 和阶数序列 $0=n_0<n_1<n_2<\cdots$。
+在第 $j$ 步，从大于 $n_{j-1}$ 且至少为 $3$ 的整数中取有限个连续圈长，全部加入 $S$（$j$ 为奇数）或 $T$（$j$ 为偶数）。由调和级数发散，可使两个有限集合的和 $\sum 1/(2\ell)$ 之差，在奇数步大于 $2j$，在偶数步小于 $-2j$。由式~\eqref{phase}，可选 $n_j$ 大于本次添加的所有圈长，使
+\[
+ \frac{T_S(n_j)}{T_T(n_j)}>2^j\quad(j\text{ 为奇数}),\qquad
+ \frac{T_S(n_j)}{T_T(n_j)}<2^{-j}\quad(j\text{ 为偶数}).
+\]
+以后只加入大于 $n_j$ 的圈长，因而上式对最终的 $S,T$ 仍成立。每步都可取满足条件的最小区间终点和最小 $n_j$，比较只涉及有理数或整数。因此给定 $\ell$，运行到 $n_j\ge\ell$ 即可判定 $\ell$ 是否属于 $S$ 或 $T$。
+
+对每个 $S$，取一张可数图 $X_S$，其有限诱导子图类恰为 $\cP_S$。具体地，在第一部 $A_*$ 上放可数多个每种有限路径和每种允许圈的互不相交副本。第二部 $B_*$ 为独立集。对 $A_*$ 的每个有限子集 $D$，在 $B_*$ 中放可数多个邻域恰为 $D$ 的顶点。这样任意指定的有限跨部边型都能出现。反过来，$A_*$ 的有限诱导子图也仍属于 $\cB_S$，所以 $X_S$ 的有限诱导子图都属于 $\cP_S$。
+
+记 $\cQ_T=\{\overline H:H\in\cP_T\}$，令 $G$ 为 $X_S$ 与 $\overline{X_T}$ 的不交并。其诱导子图可以全部来自一侧，也可以为一张 $\cP_S$ 图与一张 $\cQ_T$ 图的不交并，且两侧均非空。纯 $\cQ_T$ 的典型边密度趋于 $3/4$。
+
+\begin{lemma}\label{mixed}
+由两侧均非空得到的 $n$ 顶点有标号图总数为
+$o(T_S(n)+T_T(n))$，误差对 $S,T$ 一致。
+\end{lemma}
+\begin{proof}
+给定较大侧有 $m=n-i$ 个顶点，$1\le i\le n/2$，并固定两侧的标号分配。各侧都连同其划分计数，若来自 $\cQ_T$，则对其补图计数。用 $U$ 表示大侧所用的 $S$ 或 $T$，$V$ 表示另一侧的集合。
+
+若较大侧满足 $|A|,|B|\ge m/3$，可把小侧的 $i$ 个标号加到其独立部，并任选这些新顶点到 $A$ 的邻接关系，给出至少 $2^{mi/3}$ 个阶数 $n$ 的对象。限制到原来的 $m$ 个标号即可恢复大侧对象，所以这种大侧对象至多有 $T_U(n)2^{-mi/3}$ 个。小侧至多有 $T_V(i)\le 2^{i^2/4+O(i\log(i+1))}$ 个选择，标号分配至多有 $\binom ni\le n^i$ 种。于是这一部分相对 $T_U(n)$ 的比值至多为
+\[
+ \sum_{1\le i\le n/2}2^{-mi/3+i^2/4+O(i\log(n+1))}
+ \le \sum_{1\le i\le n/2}2^{-ni/24+O(i\log(n+1))}=o(1),
+\]
+其中用到 $i\le m$ 及 $m\ge n/2$。
+
+若较大侧的划分不平衡，则 $|A|(m-|A|)\le2m^2/9$。乘上小侧的上界并计入标号选择，指数不超过 $2m^2/9+i^2/4+O(n\log(n+1))$。当 $0\le i\le n/2$ 时，前两项之和不超过 $2n^2/9$，可由凸性检查两个端点。将 $i$ 求和仍比 $2^{\lfloor n^2/4\rfloor}$ 小一个指数因子。两种大侧方向都满足这些估计。
+\end{proof}
+
+\begin{proof}[定理~\ref{main} 的证明]
+沿奇数 $j$，由式~\eqref{unmarked} 和交替计数，纯 $\cP_S$ 的图占所有图的比例趋于一，引理~\ref{mixed} 保证混合图所占比例趋于零。因此边密度的均值趋于 $1/4$。沿偶数 $j$，纯 $\cQ_T$ 的图以相同方式占优，均值趋于 $3/4$。
+对一般的 $n$，两种纯图类中远离各自典型边密度的图与混合图，合计为 $o(T_S(n)+T_T(n))$。总图数至少为两种纯图类数目的较大值。故对任意 $\varepsilon>0$，几乎所有图的边密度都落在 $[1/4-\varepsilon,3/4+\varepsilon]$，均值的下极限和上极限正如所述。
+\end{proof}
+
+\section{普通子图的极限}
+\begin{theorem}\label{ordinary}
+设 $G$ 是任意无限简单图，$r$ 为满足下列条件的最大整数：对每个 $t\ge1$，$G$ 含有一个每部大小为 $t$ 的完全 $r$ 部图作为普通子图。均匀抽取 $G$ 的 $n$ 顶点有标号普通子图，其平均边密度趋于 $\frac12(1-1/r)$。若这样的 $r$ 无上界，取 $1/r=0$。
+\end{theorem}
+\begin{proof}
+$G$ 的有限普通子图类对删边和删点封闭，是单调图类。该图类含有所有 $s$ 可着色图，当且仅当它含有每部大小为 $t$ 的完全 $s$ 部图，对所有 $t$ 都成立。一个方向因完全 $s$ 部图本身可作 $s$ 着色而得，另一个方向因任一有限 $s$ 可着色图都是某个这样的完全 $s$ 部图的普通子图而得。
+
+对有限 $r$，Janson 与 Uzzell 的定理 3 说明，从此图类的 $n$ 顶点有标号图中均匀抽取所得的图，依概率收敛到均衡的 $r$ 部图极限。其图函数在同部上为零，在不同部上为 $1/2$，故其积分为 $\frac12(1-1/r)$。单边同态密度对割距离连续，与按 $\binom n2$ 归一化的边密度相差至多 $1/n$。因此边密度也依概率趋于这个值。它有界于 $[0,1]$，取期望即得所求极限。若 $r$ 无上界，图类含所有有限图，平均边密度恒为 $1/2$。 \cite{ju}
+\end{proof}
+
+\noindent\textbf{形式核验}\quad
+配套 Lean 文件核验有限阶段的圈长选择在最终集合中保持不变、引理~\ref{mixed} 中的两个二次指数不等式，以及两条具有不同极限的子序列排除整体收敛。计数与概率论证见本文。
+
+\begin{thebibliography}{9}\small
+\bibitem{bcc}
+P. J. Cameron，\textit{BCC Problem List}，第 3 页，BCC12.5。
+\href{https://maths.qmul.ac.uk/~pjc/bcc/allprobs.pdf\#page=3}{会议问题汇编}。
+\bibitem{cameron}
+P. J. Cameron，\textit{Graph limits and random graphs}，2011 年 5 月 19 日。
+\href{https://cameroncounts.wordpress.com/2011/05/19/graph-limits-and-random-graphs/}{作者对诱导子图版本的陈述}。
+\bibitem{ju}
+S. Janson, A. J. Uzzell，\textit{On the Typical Structure of Graphs in a Monotone Property}，
+Electronic Journal of Combinatorics 21(3) (2014), P3.34。
+\href{https://arxiv.org/abs/1404.2456}{论文}。
+\end{thebibliography}
+\end{document}
